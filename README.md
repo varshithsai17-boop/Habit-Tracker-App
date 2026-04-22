@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Habit Tracker App
 
-## Getting Started
+A personal habit tracking web app built with Next.js 15 and Supabase. Tracks fitness, NoFap, diet, and GMAT study — with analytics, AI insights, Excel export, and Telegram reminders.
 
-First, run the development server:
+**Live demo:** [tracker-app-chi-self.vercel.app](https://tracker-app-chi-self.vercel.app)
+
+---
+
+## Features
+
+- **Fitness** — log workout types, rest days, tags, and remarks. Streak tracking and calendar heatmap.
+- **NoFap** — daily urge count, clean/relapse streaks, weekday frequency analysis.
+- **Diet** — meals, ingredients, macros (protein/carbs/fat), water intake, and calorie trends.
+- **GMAT** — daily study hours, category breakdown (Quant/Verbal/DI/IR), cumulative progress.
+- **Analytics** — per-tracker analytics pages with charts (bar, line, pie, stacked) and period selector.
+- **AI Insights** — GPT-powered analysis of your data with actionable recommendations.
+- **Excel Export** — 9-sheet financial-statement-style export with live formulas and cross-sheet references.
+- **Goals** — set and track targets across all trackers.
+- **Reminders** — Telegram notifications via cron job.
+- **Light / Dark / System** theme toggle.
+- PWA-ready (installable on mobile).
+
+## Tech Stack
+
+- [Next.js 15](https://nextjs.org) (App Router)
+- [Supabase](https://supabase.com) (auth + Postgres database)
+- [Recharts](https://recharts.org) (analytics charts)
+- [ExcelJS](https://github.com/exceljs/exceljs) (Excel export)
+- [OpenAI API](https://platform.openai.com) (AI insights)
+- [Vercel](https://vercel.com) (hosting + cron)
+
+## Self-hosting
+
+### 1. Clone and install
+
+```bash
+git clone https://github.com/varshithsai17-boop/Habit-Tracker-App.git
+cd Habit-Tracker-App
+npm install
+```
+
+### 2. Set up Supabase
+
+1. Create a project at [supabase.com](https://supabase.com)
+2. Run [`supabase/schema.sql`](supabase/schema.sql) in the SQL editor to create all tables
+3. Enable **Email** auth under Authentication → Providers
+
+### 3. Configure environment variables
+
+```bash
+cp .env.example .env.local
+```
+
+Fill in `.env.local` with your own values (see [.env.example](.env.example) for what's needed).
+
+### 4. Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 5. Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx vercel --prod
+```
 
-## Learn More
+Add all environment variables from `.env.local` to your Vercel project settings.
 
-To learn more about Next.js, take a look at the following resources:
+To enable cron reminders, add this to `vercel.json` (already included) and set `CRON_SECRET` in Vercel env vars.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  (app)/          # authenticated pages
+    fitness/      # fitness tracker + analytics
+    nofap/        # nofap tracker + analytics
+    diet/         # diet tracker + analytics
+    gmat/         # GMAT tracker + analytics
+    analytics/    # combined analytics + AI
+    goals/        # goal tracking
+    settings/     # theme, export, reminders
+  api/
+    export/       # Excel export endpoint
+    ai/analyze/   # AI insights endpoint
+    cron/         # Telegram reminder cron
+lib/
+  supabase/       # Supabase client (browser + server)
+  utils/          # date helpers
+supabase/
+  schema.sql      # full database schema
+scripts/
+  sample-export.js  # preview the Excel export with fake data
+```
