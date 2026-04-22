@@ -1,0 +1,72 @@
+/* iOS GMAT Styles */
+
+/* Nav Bar */
+.navBar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: var(--space-4); }
+.navBack { font-size: 28px; color: var(--ios-blue); text-decoration: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 300; -webkit-tap-highlight-color: transparent; }
+.navTitle { font-size: var(--font-size-body); font-weight: 600; color: var(--label); }
+.navAction { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 20px; -webkit-tap-highlight-color: transparent; }
+
+/* Date Navigation */
+.dateNav { display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-bottom: var(--space-5); }
+.dateArrow { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; font-size: 24px; color: var(--ios-blue); cursor: pointer; font-weight: 300; -webkit-tap-highlight-color: transparent; }
+.dateArrow:active { opacity: 0.5; }
+.datePill { display: flex; align-items: center; gap: var(--space-2); padding: 8px 16px; background: var(--fill-tertiary); border-radius: var(--radius-full); }
+.dateText { font-size: var(--font-size-subhead); font-weight: 500; color: var(--label); }
+.dateBadge { font-size: 12px; color: var(--ios-green); font-weight: 700; }
+
+/* Section Label */
+.sectionLabel { font-size: var(--font-size-footnote); font-weight: 400; color: var(--label-secondary); text-transform: uppercase; letter-spacing: -0.08px; margin-bottom: var(--space-2); padding-left: var(--space-4); }
+
+/* iOS Grouped */
+.iosGroup { background: var(--bg-secondary); border-radius: var(--radius-md); margin-bottom: var(--space-5); overflow: hidden; }
+
+/* Hours Row */
+.hoursRow { display: flex; align-items: center; padding: var(--space-3) var(--space-4); }
+.hoursInput { flex: 1; border: none; background: transparent; font-family: var(--font); font-size: var(--font-size-title2); font-weight: 700; color: var(--label); text-align: center; outline: none; }
+.hoursInput::placeholder { color: var(--placeholder); }
+.hoursUnit { font-size: var(--font-size-body); color: var(--label-secondary); }
+
+/* Category Row */
+.catRow { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: var(--space-3) var(--space-4); border-bottom: 0.5px solid var(--separator); }
+.catRow:last-child { border-bottom: none; }
+.catName { font-size: var(--font-size-body); color: var(--label); font-weight: 500; }
+.catRight { display: flex; align-items: center; gap: var(--space-2); }
+.catHoursInput { width: 50px; border: none; background: var(--fill-quaternary); border-radius: var(--radius-sm); font-family: var(--font); font-size: var(--font-size-subhead); text-align: center; padding: var(--space-1); outline: none; }
+.catUnit { font-size: var(--font-size-footnote); color: var(--label-secondary); }
+.catRemove { width: 28px; height: 28px; background: none; border: none; color: var(--ios-red); font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+/* Add Category Row */
+.addCatRow { display: flex; align-items: center; width: 100%; min-height: 44px; padding: var(--space-3) var(--space-4); background: transparent; border: none; border-top: 0.5px solid var(--separator); text-align: left; cursor: pointer; font-family: var(--font); font-size: var(--font-size-body); color: var(--ios-blue); gap: var(--space-2); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.addCatRow:active { background: var(--fill-quaternary); }
+.addIcon { width: 24px; text-align: center; font-size: 16px; }
+
+/* Remarks */
+.remarksRow { padding: var(--space-3) var(--space-4); }
+.remarksInput { width: 100%; border: none; background: transparent; font-family: var(--font); font-size: var(--font-size-body); color: var(--label); resize: none; outline: none; line-height: 1.4; }
+.remarksInput::placeholder { color: var(--placeholder); }
+
+/* Tag Row */
+.tagRow { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: var(--space-3) var(--space-4); background: transparent; border: none; border-bottom: 0.5px solid var(--separator); text-align: left; cursor: pointer; font-family: var(--font); font-size: var(--font-size-body); color: var(--label); -webkit-tap-highlight-color: transparent; }
+.tagRow:last-child { border-bottom: none; }
+.tagRow:active { background: var(--fill-quaternary); }
+.checkmark { color: var(--ios-blue); font-size: 18px; font-weight: 600; }
+
+/* Manage Link */
+.manageLinkWrap { text-align: center; margin-bottom: var(--space-5); }
+.manageLink { color: var(--ios-blue); font-size: var(--font-size-subhead); text-decoration: none; }
+
+/* Save / Delete */
+.saveBtn { display: block; width: 100%; padding: var(--space-4); background: var(--ios-blue); color: white; border: none; border-radius: var(--radius-lg); font-family: var(--font); font-size: var(--font-size-body); font-weight: 600; cursor: pointer; min-height: 50px; margin-bottom: var(--space-3); -webkit-tap-highlight-color: transparent; }
+.saveBtn:active { opacity: 0.7; }
+.saveBtn:disabled { opacity: 0.4; }
+.deleteBtn { display: block; width: 100%; padding: var(--space-3); background: transparent; color: var(--ios-red); border: none; font-family: var(--font); font-size: var(--font-size-body); cursor: pointer; min-height: 44px; margin-bottom: var(--space-5); -webkit-tap-highlight-color: transparent; }
+.deleteBtn:active { opacity: 0.5; }
+
+/* Recent Row */
+.recentRow { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: var(--space-3) var(--space-4); background: transparent; border: none; border-bottom: 0.5px solid var(--separator); text-align: left; cursor: pointer; font-family: var(--font); -webkit-tap-highlight-color: transparent; }
+.recentRow:last-child { border-bottom: none; }
+.recentRow:active { background: var(--fill-quaternary); }
+.recentDate { font-size: var(--font-size-body); color: var(--label); }
+.recentRight { display: flex; align-items: center; gap: var(--space-2); }
+.recentHours { font-weight: 600; font-size: var(--font-size-body); color: var(--ios-blue); }
+.chevron { font-size: 18px; color: var(--gray3); font-weight: 300; }

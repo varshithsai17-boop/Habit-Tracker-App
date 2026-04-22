@@ -1,0 +1,62 @@
+/* iOS NoFap Styles */
+
+/* Nav Bar */
+.navBar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: var(--space-4); }
+.navBack { font-size: 28px; color: var(--ios-blue); text-decoration: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 300; -webkit-tap-highlight-color: transparent; }
+.navTitle { font-size: var(--font-size-body); font-weight: 600; color: var(--label); }
+.navAction { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 20px; -webkit-tap-highlight-color: transparent; }
+
+/* Streak Card */
+.streakCard { text-align: center; padding: var(--space-4); margin-bottom: var(--space-4); }
+.streakNum { font-size: 48px; font-weight: 700; color: var(--ios-green); display: block; line-height: 1; }
+.streakLabel { font-size: var(--font-size-subhead); color: var(--label-secondary); margin-top: var(--space-1); display: block; }
+
+/* Date Navigation */
+.dateNav { display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-bottom: var(--space-5); }
+.dateArrow { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; font-size: 24px; color: var(--ios-blue); cursor: pointer; font-weight: 300; -webkit-tap-highlight-color: transparent; }
+.dateArrow:active { opacity: 0.5; }
+.datePill { display: flex; align-items: center; gap: var(--space-2); padding: 8px 16px; background: var(--fill-tertiary); border-radius: var(--radius-full); }
+.dateText { font-size: var(--font-size-subhead); font-weight: 500; color: var(--label); }
+.dateBadge { font-size: 12px; color: var(--ios-green); font-weight: 700; }
+
+/* Section Label */
+.sectionLabel { font-size: var(--font-size-footnote); font-weight: 400; color: var(--label-secondary); text-transform: uppercase; letter-spacing: -0.08px; margin-bottom: var(--space-2); padding-left: var(--space-4); }
+
+/* iOS Grouped Section */
+.iosGroup { background: var(--bg-secondary); border-radius: var(--radius-md); margin-bottom: var(--space-5); overflow: hidden; }
+
+/* Counter Row */
+.counterRow { display: flex; align-items: center; justify-content: center; padding: var(--space-5) var(--space-4); gap: var(--space-6); }
+.stepperBtn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--separator); background: var(--fill-quaternary); font-size: 22px; font-weight: 300; color: var(--ios-blue); cursor: pointer; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
+.stepperBtn:active { background: var(--fill-tertiary); }
+.counterCenter { text-align: center; min-width: 60px; }
+.counterValue { font-size: 40px; font-weight: 700; color: var(--label); display: block; line-height: 1; }
+.cleanLabel { font-size: var(--font-size-caption1); color: var(--ios-green); font-weight: 600; margin-top: var(--space-1); display: block; }
+
+/* Remarks */
+.remarksRow { padding: var(--space-3) var(--space-4); }
+.remarksInput { width: 100%; border: none; background: transparent; font-family: var(--font); font-size: var(--font-size-body); color: var(--label); resize: none; outline: none; line-height: 1.4; }
+.remarksInput::placeholder { color: var(--placeholder); }
+
+/* Tag Row */
+.tagRow { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: var(--space-3) var(--space-4); background: transparent; border: none; border-bottom: 0.5px solid var(--separator); text-align: left; cursor: pointer; font-family: var(--font); font-size: var(--font-size-body); color: var(--label); -webkit-tap-highlight-color: transparent; }
+.tagRow:last-child { border-bottom: none; }
+.tagRow:active { background: var(--fill-quaternary); }
+.checkmark { color: var(--ios-blue); font-size: 18px; font-weight: 600; }
+
+/* Save / Delete */
+.saveBtn { display: block; width: 100%; padding: var(--space-4); background: var(--ios-blue); color: white; border: none; border-radius: var(--radius-lg); font-family: var(--font); font-size: var(--font-size-body); font-weight: 600; cursor: pointer; min-height: 50px; margin-bottom: var(--space-3); -webkit-tap-highlight-color: transparent; }
+.saveBtn:active { opacity: 0.7; }
+.saveBtn:disabled { opacity: 0.4; }
+.deleteBtn { display: block; width: 100%; padding: var(--space-3); background: transparent; color: var(--ios-red); border: none; font-family: var(--font); font-size: var(--font-size-body); cursor: pointer; min-height: 44px; margin-bottom: var(--space-5); -webkit-tap-highlight-color: transparent; }
+.deleteBtn:active { opacity: 0.5; }
+
+/* Heatmap */
+.heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-1); padding: var(--space-3) var(--space-4); }
+.heatmapDay { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-2); border-radius: var(--radius-sm); border: none; cursor: pointer; min-height: 44px; -webkit-tap-highlight-color: transparent; }
+.heatmapDay[data-status="clean"] { background: rgba(52, 199, 89, 0.15); }
+.heatmapDay[data-status="warn"] { background: rgba(255, 149, 0, 0.15); }
+.heatmapDay[data-status="fail"] { background: rgba(255, 59, 48, 0.15); }
+.heatmapDay:active { opacity: 0.6; }
+.heatmapDate { font-size: 11px; color: var(--label-secondary); font-weight: 500; }
+.heatmapCount { font-size: var(--font-size-subhead); font-weight: 600; color: var(--label); }

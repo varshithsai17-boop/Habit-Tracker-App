@@ -1,0 +1,76 @@
+/* iOS More Page Styles */
+
+.largeTitle {
+  font-size: var(--font-size-largeTitle);
+  font-weight: 700;
+  letter-spacing: 0.37px;
+  color: var(--label);
+  margin-bottom: var(--space-4);
+}
+
+/* iOS Grouped Section */
+.iosGroup {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-5);
+  overflow: hidden;
+}
+
+/* iOS Row */
+.iosRow {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 0.5px solid var(--separator);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.iosRow:last-child {
+  border-bottom: none;
+}
+
+.iosRow:active {
+  background: var(--fill-quaternary);
+}
+
+.rowIcon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rowContent {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-left: var(--space-3);
+}
+
+.rowLabel {
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  color: var(--label);
+  display: block;
+}
+
+.rowDesc {
+  font-size: var(--font-size-caption1);
+  color: var(--label-secondary);
+  display: block;
+  margin-top: 1px;
+}
+
+.chevron {
+  font-size: 18px;
+  color: var(--gray3);
+  font-weight: 300;
+  margin-left: var(--space-2);
+  flex-shrink: 0;
+}

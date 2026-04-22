@@ -1,0 +1,1130 @@
+/* ===========================
+   iOS-NATIVE DESIGN SYSTEM
+   Apple HIG Fundamentals
+   =========================== */
+
+:root {
+  /* === iOS System Colors (Light Mode) === */
+  --ios-blue: #007AFF;
+  --ios-green: #34C759;
+  --ios-indigo: #5856D6;
+  --ios-orange: #FF9500;
+  --ios-pink: #FF2D55;
+  --ios-purple: #AF52DE;
+  --ios-red: #FF3B30;
+  --ios-teal: #5AC8FA;
+  --ios-yellow: #FFCC00;
+
+  /* === Semantic Colors === */
+  --primary: var(--ios-blue);
+  --success: var(--ios-green);
+  --danger: var(--ios-red);
+  --warning: var(--ios-orange);
+  --accent: var(--ios-orange);
+
+  /* === Tracker Colors === */
+  --fitness-color: var(--ios-blue);
+  --nofap-color: var(--ios-purple);
+  --diet-color: var(--ios-green);
+  --gmat-color: var(--ios-orange);
+
+  /* === Label Hierarchy (iOS) === */
+  --label: #000000;
+  --label-secondary: rgba(60, 60, 67, 0.60);
+  --label-tertiary: rgba(60, 60, 67, 0.30);
+  --label-quaternary: rgba(60, 60, 67, 0.18);
+  --placeholder: rgba(60, 60, 67, 0.30);
+
+  /* === Background Hierarchy (iOS Grouped) === */
+  --bg-primary: #F2F2F7;            /* systemGroupedBackground */
+  --bg-secondary: #FFFFFF;          /* cell/card background */
+  --bg-tertiary: #F2F2F7;           /* tertiarySystemGroupedBackground */
+  --bg-elevated: #FFFFFF;
+
+  /* === Fill Colors === */
+  --fill: rgba(120, 120, 128, 0.20);
+  --fill-secondary: rgba(120, 120, 128, 0.16);
+  --fill-tertiary: rgba(118, 118, 128, 0.12);
+  --fill-quaternary: rgba(116, 116, 128, 0.08);
+
+  /* === System Grays === */
+  --gray: #8E8E93;
+  --gray2: #AEAEB2;
+  --gray3: #C7C7CC;
+  --gray4: #D1D1D6;
+  --gray5: #E5E5EA;
+  --gray6: #F2F2F7;
+
+  /* === Separators === */
+  --separator: rgba(60, 60, 67, 0.29);
+  --separator-opaque: #C6C6C8;
+
+  /* === Spacing (8pt grid) === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* === Border Radius === */
+  --radius-sm: 8px;
+  --radius-md: 10px;          /* iOS grouped list */
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* === Typography (SF Pro / system) === */
+  --font: -apple-system, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif;
+  --font-size-caption2: 11px;
+  --font-size-caption1: 12px;
+  --font-size-footnote: 13px;
+  --font-size-subhead: 15px;
+  --font-size-callout: 16px;
+  --font-size-body: 17px;
+  --font-size-title3: 20px;
+  --font-size-title2: 22px;
+  --font-size-title1: 28px;
+  --font-size-largeTitle: 34px;
+
+  /* === Shadows === */
+  --shadow-sm: 0 0.5px 0 0 var(--separator);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* === Layout === */
+  --nav-height: 49px;
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --sidebar-width: 240px;
+  --max-width: 700px;         /* iOS screens are narrower */
+  --grouped-margin: 20px;
+}
+
+/* === Reset === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-primary);
+  color: var(--label);
+  line-height: 1.29;  /* iOS body leading: 22pt / 17pt */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100dvh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+  border: none;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, select, textarea {
+  font-family: var(--font);
+  font-size: var(--font-size-body);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Hide scrollbar */
+::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+/* ===========================
+   iOS SEARCH BAR
+   =========================== */
+.ios-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--fill-tertiary);
+  border-radius: var(--radius-full);
+  height: 36px;
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+}
+
+.ios-search-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--gray);
+  pointer-events: none;
+}
+
+.ios-search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--label);
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ios-search-input::placeholder {
+  color: var(--gray2);
+}
+
+.ios-search-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ===========================
+   iOS BUTTONS
+   =========================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  min-height: 44px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  opacity: 0.6;
+}
+
+.btn-primary {
+  background: var(--ios-blue);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ios-blue);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--ios-red);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ios-blue);
+  font-weight: 400;
+}
+
+.btn-sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-subhead);
+  min-height: 34px;
+}
+
+.btn-lg {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  border-radius: var(--radius-lg);
+  min-height: 50px;
+}
+
+.btn-icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  font-size: 18px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ===========================
+   iOS GROUPED INSET LIST / CARDS
+   =========================== */
+.card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-4);
+  border: none;
+  box-shadow: none;
+  transition: none;
+}
+
+.card:hover {
+  box-shadow: none;
+}
+
+.card-flat {
+  box-shadow: none;
+}
+.card-flat:hover {
+  box-shadow: none;
+}
+
+/* iOS grouped section */
+.ios-section {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-5);
+  overflow: hidden;
+}
+
+.ios-section-header {
+  font-size: var(--font-size-footnote);
+  font-weight: 400;
+  color: var(--label-secondary);
+  text-transform: uppercase;
+  letter-spacing: -0.08px;
+  padding: var(--space-2) var(--grouped-margin) var(--space-1);
+  margin-bottom: 0;
+}
+
+.ios-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.ios-row:last-child {
+  border-bottom: none;
+}
+
+/* ===========================
+   iOS INPUTS
+   =========================== */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.input-label {
+  font-size: var(--font-size-footnote);
+  font-weight: 400;
+  color: var(--label-secondary);
+  text-transform: uppercase;
+  letter-spacing: -0.08px;
+}
+
+.input {
+  padding: var(--space-3) var(--space-4);
+  background: var(--fill-tertiary);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  color: var(--label);
+  min-height: 44px;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  transition: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Hide number input spinners */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] { -moz-appearance: textfield; }
+
+.input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ===========================
+   iOS CHIPS / TAGS
+   =========================== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-subhead);
+  font-weight: 500;
+  background: var(--fill-tertiary);
+  color: var(--label);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none;
+  min-height: 34px;
+}
+
+.chip:active {
+  opacity: 0.6;
+}
+
+.chip.active {
+  background: var(--ios-blue);
+  color: #FFFFFF;
+}
+
+.chip-sm {
+  padding: 4px 10px;
+  font-size: var(--font-size-caption1);
+  min-height: 28px;
+}
+
+/* ===========================
+   iOS SEGMENTED CONTROL
+   =========================== */
+.tabs {
+  display: flex;
+  background: var(--fill-tertiary);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 0;
+}
+
+.tab {
+  flex: 1;
+  padding: 7px var(--space-3);
+  border-radius: 7px;
+  font-size: var(--font-size-footnote);
+  font-weight: 500;
+  color: var(--label);
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  min-height: 32px;
+  transition: all 0.2s ease;
+}
+
+.tab.active {
+  background: var(--bg-secondary);
+  color: var(--label);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+
+/* ===========================
+   iOS TOGGLE SWITCH
+   =========================== */
+.toggle {
+  position: relative;
+  width: 51px;
+  height: 31px;
+  background: var(--fill);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background 0.25s ease;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.toggle.active {
+  background: var(--ios-green);
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  width: 27px;
+  height: 27px;
+  background: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.25s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.toggle.active::after {
+  transform: translateX(20px);
+}
+
+/* ===========================
+   iOS STEPPER
+   =========================== */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--fill-tertiary);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  height: 36px;
+}
+
+.stepper-btn {
+  width: 44px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  font-weight: 400;
+  cursor: pointer;
+  color: var(--ios-blue);
+}
+
+.stepper-btn:active {
+  background: var(--fill);
+}
+
+.stepper-btn:first-child {
+  border-right: 0.5px solid var(--separator);
+}
+
+.stepper-value {
+  font-size: var(--font-size-title2);
+  font-weight: 600;
+  min-width: 48px;
+  text-align: center;
+}
+
+/* ===========================
+   iOS PROGRESS BAR
+   =========================== */
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--fill-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--ios-blue);
+  transition: width 0.4s ease;
+}
+
+/* ===========================
+   iOS BADGES
+   =========================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption2);
+  font-weight: 600;
+}
+
+.badge-primary { background: rgba(0, 122, 255, 0.12); color: var(--ios-blue); }
+.badge-success { background: rgba(52, 199, 89, 0.12); color: var(--ios-green); }
+.badge-danger  { background: rgba(255, 59, 48, 0.12); color: var(--ios-red); }
+.badge-warning { background: rgba(255, 149, 0, 0.12); color: var(--ios-orange); }
+.badge-accent  { background: rgba(255, 149, 0, 0.12); color: var(--ios-orange); }
+
+/* ===========================
+   iOS MODAL / ACTION SHEET
+   =========================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-2);
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  max-width: 500px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: var(--safe-area-bottom);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.modal-title {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+/* ===========================
+   iOS EMPTY STATE
+   =========================== */
+.empty-state {
+  text-align: center;
+  padding: var(--space-10) var(--space-6);
+  color: var(--label-tertiary);
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: var(--space-4);
+}
+
+.empty-state-text {
+  font-size: var(--font-size-body);
+  margin-bottom: var(--space-4);
+}
+
+/* ===========================
+   iOS PAGE LAYOUT
+   =========================== */
+.page {
+  padding: var(--space-4) var(--grouped-margin);
+  padding-bottom: calc(var(--nav-height) + var(--safe-area-bottom) + var(--space-8));
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  gap: var(--space-2);
+  min-height: 44px;
+}
+
+/* iOS Large Title */
+.page-title {
+  font-size: var(--font-size-largeTitle);
+  font-weight: 700;
+  letter-spacing: 0.37px;
+  line-height: 1.21;
+}
+
+/* iOS Inline Navigation Title — sub-pages that have a back button */
+.page-header:has(.btn-ghost) .page-title {
+  font-size: var(--font-size-title3);
+  font-weight: 600;
+  letter-spacing: -0.45px;
+  line-height: 1.29;
+}
+
+/* iOS Section Header (footnote style) */
+.section-title {
+  font-size: var(--font-size-footnote);
+  font-weight: 400;
+  color: var(--label-secondary);
+  text-transform: uppercase;
+  letter-spacing: -0.08px;
+  margin-bottom: var(--space-2);
+  padding-left: var(--space-1);
+}
+
+/* ===========================
+   GRID (Responsive)
+   =========================== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 400px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 600px) {
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+}
+
+/* ===========================
+   FLEX HELPERS
+   =========================== */
+.flex         { display: flex; }
+.flex-col     { display: flex; flex-direction: column; }
+.flex-center  { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-5 { gap: var(--space-5); }
+.gap-6 { gap: var(--space-6); }
+
+/* ===========================
+   iOS ANIMATIONS
+   =========================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-in {
+  animation: slideUp 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ===========================
+   LOADING
+   =========================== */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid var(--gray5);
+  border-top-color: var(--gray);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+/* ===========================
+   iOS TOAST
+   =========================== */
+.toast {
+  position: fixed;
+  bottom: calc(var(--safe-area-bottom) + 72px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(40, 40, 40, 0.95);
+  color: #FFFFFF;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-subhead);
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  z-index: 2000;
+  animation: slideUp 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ===========================
+   TRACKER COLOR DOTS
+   =========================== */
+.tracker-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.tracker-dot.fitness { background: var(--fitness-color); }
+.tracker-dot.nofap   { background: var(--nofap-color); }
+.tracker-dot.diet    { background: var(--diet-color); }
+.tracker-dot.gmat    { background: var(--gmat-color); }
+
+/* ===========================
+   iOS STREAK
+   =========================== */
+.streak-fire {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 10px;
+  background: linear-gradient(135deg, #FF6B35, #FF3B30);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption1);
+  font-weight: 600;
+}
+
+.points-display {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 700;
+  color: var(--ios-orange);
+}
+
+/* ===========================
+   iOS DATE NAV
+   =========================== */
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.date-nav-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--ios-blue);
+}
+
+.date-nav-btn:active {
+  opacity: 0.6;
+}
+
+/* ===========================
+   MACRO DISPLAY
+   =========================== */
+.macro-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-caption1);
+}
+
+.macro-label {
+  font-weight: 600;
+  min-width: 24px;
+}
+
+.macro-value {
+  color: var(--label-secondary);
+}
+
+/* ===========================
+   RESPONSIVE DESKTOP
+   =========================== */
+@media (min-width: 768px) {
+  .page {
+    padding: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+
+  .page-title {
+    font-size: var(--font-size-largeTitle);
+  }
+
+  .modal-content {
+    max-width: 560px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    margin-left: var(--sidebar-width);
+    padding: var(--space-10);
+  }
+}
+
+/* ===========================
+   iOS DARK MODE
+   =========================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* iOS Dark System Colors */
+    --ios-blue:    #0A84FF;
+    --ios-green:   #30D158;
+    --ios-indigo:  #5E5CE6;
+    --ios-orange:  #FF9F0A;
+    --ios-pink:    #FF375F;
+    --ios-purple:  #BF5AF2;
+    --ios-red:     #FF453A;
+    --ios-teal:    #64D2FF;
+    --ios-yellow:  #FFD60A;
+
+    --primary: var(--ios-blue);
+    --success: var(--ios-green);
+    --danger:  var(--ios-red);
+    --warning: var(--ios-orange);
+    --accent:  var(--ios-orange);
+
+    /* Tracker colors dark */
+    --fitness-color: #0A84FF;
+    --nofap-color:   #BF5AF2;
+    --diet-color:    #30D158;
+    --gmat-color:    #FF9F0A;
+
+    /* Label hierarchy dark */
+    --label:            #FFFFFF;
+    --label-secondary:  rgba(235, 235, 245, 0.60);
+    --label-tertiary:   rgba(235, 235, 245, 0.30);
+    --label-quaternary: rgba(235, 235, 245, 0.18);
+    --placeholder:      rgba(235, 235, 245, 0.30);
+
+    /* Background hierarchy dark */
+    --bg-primary:   #000000;
+    --bg-secondary: #1C1C1E;
+    --bg-tertiary:  #2C2C2E;
+    --bg-elevated:  #2C2C2E;
+
+    /* Fill colors dark */
+    --fill:            rgba(120, 120, 128, 0.36);
+    --fill-secondary:  rgba(120, 120, 128, 0.32);
+    --fill-tertiary:   rgba(118, 118, 128, 0.24);
+    --fill-quaternary: rgba(118, 118, 128, 0.18);
+
+    /* System grays dark */
+    --gray:  #8E8E93;
+    --gray2: #636366;
+    --gray3: #48484A;
+    --gray4: #3A3A3C;
+    --gray5: #2C2C2E;
+    --gray6: #1C1C1E;
+
+    /* Separators dark */
+    --separator:         rgba(84, 84, 88, 0.60);
+    --separator-opaque:  #38383A;
+
+    /* Shadows dark */
+    --shadow-sm: 0 0.5px 0 0 var(--separator);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.24);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.36);
+  }
+
+  /* Badge dark overrides */
+  .badge-primary { background: rgba(10, 132, 255, 0.18); color: #0A84FF; }
+  .badge-success { background: rgba(48, 209, 88, 0.18);  color: #30D158; }
+  .badge-danger  { background: rgba(255, 69, 58, 0.18);  color: #FF453A; }
+  .badge-warning { background: rgba(255, 159, 10, 0.18); color: #FF9F0A; }
+  .badge-accent  { background: rgba(255, 159, 10, 0.18); color: #FF9F0A; }
+
+  .progress-fill { background: #0A84FF; }
+
+  .streak-fire {
+    background: linear-gradient(135deg, #FF6B35, #FF453A);
+  }
+
+  .points-display { color: #FF9F0A; }
+}
+
+/* ===========================
+   MANUAL THEME OVERRIDES
+   (higher specificity than :root inside media query)
+   =========================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ios-blue:    #0A84FF;
+  --ios-green:   #30D158;
+  --ios-indigo:  #5E5CE6;
+  --ios-orange:  #FF9F0A;
+  --ios-pink:    #FF375F;
+  --ios-purple:  #BF5AF2;
+  --ios-red:     #FF453A;
+  --ios-teal:    #64D2FF;
+  --ios-yellow:  #FFD60A;
+  --primary: #0A84FF;
+  --success: #30D158;
+  --danger:  #FF453A;
+  --warning: #FF9F0A;
+  --accent:  #FF9F0A;
+  --fitness-color: #0A84FF;
+  --nofap-color:   #BF5AF2;
+  --diet-color:    #30D158;
+  --gmat-color:    #FF9F0A;
+  --label:            #FFFFFF;
+  --label-secondary:  rgba(235, 235, 245, 0.60);
+  --label-tertiary:   rgba(235, 235, 245, 0.30);
+  --label-quaternary: rgba(235, 235, 245, 0.18);
+  --placeholder:      rgba(235, 235, 245, 0.30);
+  --bg-primary:   #000000;
+  --bg-secondary: #1C1C1E;
+  --bg-tertiary:  #2C2C2E;
+  --bg-elevated:  #2C2C2E;
+  --fill:            rgba(120, 120, 128, 0.36);
+  --fill-secondary:  rgba(120, 120, 128, 0.32);
+  --fill-tertiary:   rgba(118, 118, 128, 0.24);
+  --fill-quaternary: rgba(118, 118, 128, 0.18);
+  --gray:  #8E8E93;
+  --gray2: #636366;
+  --gray3: #48484A;
+  --gray4: #3A3A3C;
+  --gray5: #2C2C2E;
+  --gray6: #1C1C1E;
+  --separator:        rgba(84, 84, 88, 0.60);
+  --separator-opaque: #38383A;
+  --shadow-sm: 0 0.5px 0 0 var(--separator);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.36);
+}
+
+html[data-theme="dark"] .badge-primary { background: rgba(10, 132, 255, 0.18); color: #0A84FF; }
+html[data-theme="dark"] .badge-success { background: rgba(48, 209, 88, 0.18);  color: #30D158; }
+html[data-theme="dark"] .badge-danger  { background: rgba(255, 69, 58, 0.18);  color: #FF453A; }
+html[data-theme="dark"] .badge-warning { background: rgba(255, 159, 10, 0.18); color: #FF9F0A; }
+html[data-theme="dark"] .badge-accent  { background: rgba(255, 159, 10, 0.18); color: #FF9F0A; }
+html[data-theme="dark"] .progress-fill { background: #0A84FF; }
+html[data-theme="dark"] .streak-fire   { background: linear-gradient(135deg, #FF6B35, #FF453A); }
+html[data-theme="dark"] .points-display { color: #FF9F0A; }
+html[data-theme="dark"] .glass {
+  background: rgba(28, 28, 30, 0.80);
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.40);
+}
+
+/* Force light even when system is dark (attribute > pseudo-class specificity) */
+html[data-theme="light"] {
+  color-scheme: light;
+  --ios-blue:    #007AFF;
+  --ios-green:   #34C759;
+  --ios-indigo:  #5856D6;
+  --ios-orange:  #FF9500;
+  --ios-pink:    #FF2D55;
+  --ios-purple:  #AF52DE;
+  --ios-red:     #FF3B30;
+  --ios-teal:    #5AC8FA;
+  --ios-yellow:  #FFCC00;
+  --primary: #007AFF;
+  --success: #34C759;
+  --danger:  #FF3B30;
+  --warning: #FF9500;
+  --accent:  #FF9500;
+  --fitness-color: #007AFF;
+  --nofap-color:   #AF52DE;
+  --diet-color:    #34C759;
+  --gmat-color:    #FF9500;
+  --label:            #000000;
+  --label-secondary:  rgba(60, 60, 67, 0.60);
+  --label-tertiary:   rgba(60, 60, 67, 0.30);
+  --label-quaternary: rgba(60, 60, 67, 0.18);
+  --placeholder:      rgba(60, 60, 67, 0.30);
+  --bg-primary:   #F2F2F7;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary:  #F2F2F7;
+  --bg-elevated:  #FFFFFF;
+  --fill:            rgba(120, 120, 128, 0.20);
+  --fill-secondary:  rgba(120, 120, 128, 0.16);
+  --fill-tertiary:   rgba(118, 118, 128, 0.12);
+  --fill-quaternary: rgba(116, 116, 128, 0.08);
+  --gray:  #8E8E93;
+  --gray2: #AEAEB2;
+  --gray3: #C7C7CC;
+  --gray4: #D1D1D6;
+  --gray5: #E5E5EA;
+  --gray6: #F2F2F7;
+  --separator:        rgba(60, 60, 67, 0.29);
+  --separator-opaque: #C6C6C8;
+  --shadow-sm: 0 0.5px 0 0 var(--separator);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="light"] .badge-primary { background: rgba(0, 122, 255, 0.12);  color: #007AFF; }
+html[data-theme="light"] .badge-success { background: rgba(52, 199, 89, 0.12);  color: #34C759; }
+html[data-theme="light"] .badge-danger  { background: rgba(255, 59, 48, 0.12);  color: #FF3B30; }
+html[data-theme="light"] .badge-warning { background: rgba(255, 149, 0, 0.12);  color: #FF9500; }
+html[data-theme="light"] .badge-accent  { background: rgba(255, 149, 0, 0.12);  color: #FF9500; }
+html[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ===========================
+   iOS INTERACTIVE PRESS STATE
+   =========================== */
+.card[href]:active,
+a.card:active {
+  opacity: 0.6;
+  transition: opacity 0.1s ease;
+}
+
+/* ===========================
+   iOS LIQUID GLASS (iOS 26)
+   =========================== */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 0.5px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass {
+    background: rgba(28, 28, 30, 0.80);
+    border-color: rgba(255, 255, 255, 0.10);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.40);
+  }
+}

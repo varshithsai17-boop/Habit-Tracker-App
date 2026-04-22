@@ -1,0 +1,98 @@
+/* iOS Sidebar (Desktop) */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--bg-secondary);
+  border-right: 0.5px solid var(--separator);
+  padding: var(--space-6) var(--space-4);
+  display: none;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    display: flex;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.logoIcon {
+  font-size: 28px;
+}
+
+.logoText {
+  font-size: var(--font-size-title3);
+  font-weight: 700;
+  color: var(--label);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.groupLabel {
+  font-size: var(--font-size-caption2);
+  font-weight: 600;
+  color: var(--label-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 var(--space-3);
+  margin-bottom: var(--space-1);
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--label-secondary);
+  min-height: 44px;
+}
+
+.navItem:hover {
+  background: var(--fill-quaternary);
+  color: var(--label);
+}
+
+.active {
+  background: rgba(0, 122, 255, 0.08);
+  color: var(--ios-blue);
+  font-weight: 600;
+}
+
+.active:hover {
+  background: rgba(0, 122, 255, 0.12);
+  color: var(--ios-blue);
+}
+
+.icon {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+}
+
+.label {
+  font-size: var(--font-size-subhead);
+}

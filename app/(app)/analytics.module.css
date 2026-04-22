@@ -1,0 +1,105 @@
+/* iOS Analytics Dashboard Styles */
+
+.periodSelector {
+  display: flex;
+  background: var(--fill-tertiary);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  margin-bottom: var(--space-5);
+  gap: 0;
+}
+
+.periodBtn {
+  flex: 1;
+  padding: 7px var(--space-2);
+  border-radius: 7px;
+  font-size: var(--font-size-footnote);
+  font-weight: 500;
+  color: var(--label);
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  min-height: 32px;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.periodBtnActive {
+  background: var(--bg-secondary);
+  color: var(--label);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 480px) {
+  .statsGrid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.statCard {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-3);
+  text-align: center;
+}
+
+.statValue {
+  font-size: var(--font-size-title2);
+  font-weight: 700;
+  color: var(--label);
+  line-height: 1.2;
+}
+
+.statLabel {
+  font-size: var(--font-size-caption2);
+  color: var(--label-secondary);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.chartCard {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.chartTitle {
+  font-size: var(--font-size-subhead);
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+  color: var(--label);
+}
+
+.chartWrap {
+  width: 100%;
+  height: 200px;
+}
+
+@media (min-width: 768px) {
+  .chartWrap {
+    height: 260px;
+  }
+}
+
+.comboRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: 0.5px solid var(--separator);
+  font-size: var(--font-size-subhead);
+}
+
+.comboRow:last-child {
+  border-bottom: none;
+}
