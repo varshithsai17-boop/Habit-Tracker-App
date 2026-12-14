@@ -37,6 +37,7 @@ export async function middleware(request) {
   if (
     !user &&
     !request.nextUrl.pathname.startsWith('/login') &&
+    !request.nextUrl.pathname.startsWith('/privacy') &&
     !request.nextUrl.pathname.startsWith('/api/cron')
   ) {
     const url = request.nextUrl.clone();
